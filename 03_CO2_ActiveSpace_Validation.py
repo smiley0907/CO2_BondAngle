@@ -132,3 +132,46 @@ results = pd.DataFrame({
     "Hilbert Space": [
         2**qubit_hamiltonian_4.num_qubits,
         2**qubit_hamiltonian_6.num_qubits
+    ],
+
+    "Exact Energy": [
+        energy_4,
+        energy_6
+    ]
+})
+
+print("\n")
+print(results)
+
+
+pauli_growth = (
+    len(qubit_hamiltonian_6)
+    /
+    len(qubit_hamiltonian_4)
+)
+
+hilbert_growth = (
+    (2**qubit_hamiltonian_6.num_qubits)
+    /
+    (2**qubit_hamiltonian_4.num_qubits)
+)
+
+print("\nCOMPLEXITY ANALYSIS")
+print("---------------------------")
+
+print(
+    "Pauli Term Growth :",
+    round(pauli_growth, 2)
+)
+
+print(
+    "Hilbert Space Growth :",
+    round(hilbert_growth, 2)
+)
+
+results.to_csv(
+    "CO2_ActiveSpace_Validation.csv",
+    index=False
+)
+
+print("\nResults Saved")
